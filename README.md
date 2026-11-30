@@ -49,3 +49,6 @@ Kurduktan sonra yeni bir oturumda **`/iskelet-uyarla`** de. Her şey düz Markdo
 ## Gizlilik
 - Kartlara ve CLAUDE.md'ye şifre, anahtar, token yazma; Claude da yazmaz (kural CLAUDE.md'de).
 - Bulut klasörünü başkasıyla paylaşma: proje hafızaları ve kartlar senin işlerini içerir.
+
+## Lisans
+MIT: kullan, değiştir, paylaş; yalnız `LICENSE` dosyasındaki telif satırını koru. Bkz. [LICENSE](LICENSE).
