@@ -1,0 +1,6 @@
+{
+  "name": "pano",
+  "version": "0.3.0",
+  "description": "Kenar çubuğundaki oturumları gruba, duruma ve ana-alt ağacına göre gösteren canlı Pano paneli; ◆ Projeler sekmesi Bilgi kasasındaki kartları listeler",
+  "types": "./types/index.d.ts"
+}

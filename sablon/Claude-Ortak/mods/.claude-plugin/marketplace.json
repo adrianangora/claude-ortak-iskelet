@@ -1,0 +1,7 @@
+{
+  "name": "ortak-mods",
+  "owner": { "name": "Claude-Ortak kullanıcısı" },
+  "plugins": [
+    { "name": "pano", "source": "./pano", "description": "Oturumları gruba ve duruma göre gösteren Pano şeridi ve paneli" }
+  ]
+}
