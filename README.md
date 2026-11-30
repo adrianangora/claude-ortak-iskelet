@@ -2,7 +2,7 @@
 
 Claude Code'u (Claude Desktop → **Code** sekmesi) birkaç bilgisayarda tek bir düzenle kullanmak ve büyük işleri **yönetici + alt oturumlar** yapısıyla yürütmek için hazır bir iskelet. İçinde kimsenin işi yok; kurunca kendi işlerine göre uyarlarsın.
 
-> Kurmak için: [KURULUM.md](KURULUM.md) (2 dakika; kurulumu Claude yapar).
+> Kurmak için: [KURULUM.md](KURULUM.md) (2 dakika; kurulumu Claude yapar). GitHub hesabı gerekmez.
 
 ## Ne kazandırır?
 

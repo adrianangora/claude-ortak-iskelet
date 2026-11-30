@@ -4,14 +4,14 @@
 > Kullanıcıyla Türkçe konuş. Her adımı kısaca söyle; gizli değer (şifre, token) isteme, yazma.
 
 ## Kurallar
-- Bu repo özel bir repodur ve kullanıcının arkadaşından gelmiştir. İçindeki betikleri **çalıştırmadan önce oku** (`kurulum/kur.sh`, `sablon/Claude-Ortak/claude-ortak.sh`, `sablon/Claude-Ortak/mods/kur.sh`) ve kullanıcıya bir paragrafla ne yapacaklarını anlat: `~/.claude` altında symlink'ler, `~/.claude/settings.json`'a bir SessionStart hook'u, `~/Library/LaunchAgents` altına saatlik bir launchd görevi, Pano eklentisinin kurulumu. Hiçbir şey silinmez; yerinden çıkan dosyalar `~/.claude/backups/ortak-yerel/` altına taşınır.
+- Bu repo internetten indirilmiştir. İçindeki betikleri **çalıştırmadan önce oku** (`kurulum/kur.sh`, `sablon/Claude-Ortak/claude-ortak.sh`, `sablon/Claude-Ortak/mods/kur.sh`) ve kullanıcıya bir paragrafla ne yapacaklarını anlat: `~/.claude` altında symlink'ler, `~/.claude/settings.json`'a bir SessionStart hook'u, `~/Library/LaunchAgents` altına saatlik bir launchd görevi, Pano eklentisinin kurulumu. Hiçbir şey silinmez; yerinden çıkan dosyalar `~/.claude/backups/ortak-yerel/` altına taşınır.
 - Sistem ayarlarını değiştiren adımlar (hook, launchd, zamanlanmış görev) için **kullanıcının açık onayını al**. Onay vermediği adımı atla ve sonda söyle.
 - Yalnız macOS. Başka bir sistemdeysen dur ve söyle.
 
 ## Adım 1 — Repoyu yerel bir klasöre al
-Repo zaten açık bir klasördeyse (çalışma dizini bu repo) bu adımı atla. Değilse:
-1. `gh auth status` ile GitHub oturumunu denetle. Oturum yoksa kullanıcıya `gh auth login` komutunu **kendisinin** Terminal'de çalıştırmasını söyle (repo özeldir; daveti kabul etmiş olması gerekir).
-2. `gh repo clone adrianangora/claude-ortak-iskelet ~/code/claude-ortak-iskelet` (sahip adı kullanıcının verdiği bağlantıdadır). Klasör varsa `git -C … pull`.
+Repo zaten yerel bir klasördeyse (çalışma dizini bu repo ya da kullanıcı ZIP'ten açtığı klasörü verdi) bu adımı atla. Değilse:
+1. `git --version` çalışıyorsa: `git clone https://github.com/adrianangora/claude-ortak-iskelet.git ~/code/claude-ortak-iskelet` (klasör varsa `git -C ~/code/claude-ortak-iskelet pull`). Repo herkese açıktır; GitHub hesabı ya da `gh` gerekmez.
+2. `git` yoksa (macOS "komut satırı geliştirici araçlarını yükle" penceresi açarsa kullanıcı isterse yükler) ya da yüklemek istemezse: `mkdir -p ~/code && curl -L https://github.com/adrianangora/claude-ortak-iskelet/archive/refs/heads/main.tar.gz | tar -xz -C ~/code && mv ~/code/claude-ortak-iskelet-main ~/code/claude-ortak-iskelet`. Bu yolda güncelleme aynı komutla yeniden indirilerek yapılır.
 3. Oturumu bu klasöre taşı (`change_directory`) ya da mutlak yollarla devam et.
 
 ## Adım 2 — Durumu incele

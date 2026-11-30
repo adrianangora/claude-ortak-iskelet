@@ -3,18 +3,19 @@
 Kurulumu Claude Code kendisi yapar; sen yalnız birkaç soruyu cevaplarsın.
 
 ## Önce (bir kez)
-1. GitHub'da bu reponun davetini kabul et (repo özeldir; daveti e-postanda ya da github.com/notifications'da bulursun).
-2. Mac'inde **Claude Desktop** açık olsun, **Code** sekmesini kullan.
-3. Birden çok bilgisayar kullanacaksan: bulut uygulaması (Google Drive, iCloud Drive, Dropbox ya da OneDrive) hepsinde aynı hesapla açık olsun.
+1. Mac'inde **Claude Desktop** açık olsun, **Code** sekmesini kullan. GitHub hesabı gerekmez.
+2. Birden çok bilgisayar kullanacaksan: bulut uygulaması (Google Drive, iCloud Drive, Dropbox ya da OneDrive) hepsinde aynı hesapla açık olsun.
 
 ## Kur
 Code sekmesinde yeni bir oturum aç (klasör seçmen gerekmez) ve şunu yapıştır:
 
 ```
-github.com/adrianangora/claude-ortak-iskelet adresindeki özel repoyu ~/code/claude-ortak-iskelet klasörüne klonla
-(gh oturumum yoksa bana gh auth login komutunu söyle), sonra o klasördeki kurulum/KURULUM-CLAUDE.md
-yönergesini baştan sona uygulayarak Claude-Ortak iskeletini bu Mac'e kur.
+https://github.com/adrianangora/claude-ortak-iskelet reposunu ~/code/claude-ortak-iskelet klasörüne
+indir, sonra o klasördeki kurulum/KURULUM-CLAUDE.md yönergesini baştan sona uygulayarak
+Claude-Ortak iskeletini bu Mac'e kur.
 ```
+
+Claude'u kullanmadan indirmek istersen: repo sayfasında **Code → Download ZIP**, ZIP'i aç ve Claude'a "İndirilenler'deki claude-ortak-iskelet-main klasöründe kurulum/KURULUM-CLAUDE.md'yi uygula" de. (Bu yolda güncelleme için ZIP'i yeniden indirmen gerekir.)
 
 Claude sırasıyla: repoyu alır, betikleri okuyup ne yapacaklarını anlatır, sana bilgisayar adını, bulut klasörünü ve birkaç tercihi sorar, önizleme gösterir, onayınla kurar ve doğrular.
 
