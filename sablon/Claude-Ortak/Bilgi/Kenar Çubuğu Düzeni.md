@@ -26,6 +26,8 @@ Başlığın başı ya da oturum kimliği, yanında kısa neden. Açık iş biti
 
 ## Gruplar
 Her oturum bir gruba konur; **gruplanmamış oturum bırakılmaz**. Eşleme sırası: oturum klasörü (`cwd`) → başlıktaki sözcük → konu. Uymayan oturum gruplanmaz, rapora yazılır. Grup yoksa aynı adla açılır.
+
+**Yeni oturumlar:** Oturum, ilk isteği anlaşılınca kendini bu tabloya göre gruba taşır (genel `CLAUDE.md` → "Oturum kendini gruplar"); başlattığı alt oturumları da kendi grubuna alır. `/kenar-temizligi` yalnız bu adımı kaçıranları toplar.
 Tabloyu kendi işlerine göre değiştir; aşağıdakiler başlangıç önerisidir.
 
 | Grup | Klasör (cwd içerir) | Başlıkta / konu |

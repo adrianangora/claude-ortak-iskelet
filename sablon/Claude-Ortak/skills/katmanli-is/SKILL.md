@@ -43,7 +43,7 @@ Kurallar genel `CLAUDE.md` → "Yeni işlerde katmanlı oturum yapısı"ndadır;
    - **Model:** plan, yöntem, hesap motoru, mimari, zor hata ayıklama → güçlü model; veri indirme/dönüştürme, şablon, basit arayüz parçası, test yazımı → hızlı model.
    - **Worktree:** kod yazan parça kendi worktree'sinde ve dalında (`use_worktree: true`); yalnız okuyan/araştıran parça worktree'siz olabilir.
    - **Görev metni (eksiksiz; alt oturum bu konuşmayı görmez):** "Sen `[etiket]` işinin **alt oturumusun**; üst oturum: <ana oturumun adı>. `/katmanli-is` skill'inin 'Alt oturumsan' bölümüne uy." + parçanın amacı, `PLAN.md`'nin yolu ve ilgili bölümü, dokunabileceği dosyalar (ve dokunamayacakları), arayüz sözleşmesi, kabul ölçütü, "bitince kısa rapor ver: ne yaptın, dal adı, test sonucu, açık sorular".
-3. Başlattığın oturumları kenar çubuğunda ana oturumla aynı gruba taşı.
+3. Başlattığın her oturumu **hemen** ana oturumla aynı gruba taşı (`ccd_sidebar.move_sessions`); ana oturumun kendisi de grupsuzsa önce onu (`"self"`) tabloya göre grupla.
 4. `PLAN.md`'deki iş bölümü tablosuna oturum adlarını ve dalları yaz.
 
 ## 4. Yönet
