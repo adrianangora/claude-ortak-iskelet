@@ -11,7 +11,7 @@ Kurulumu Claude Code kendisi yapar; sen yalnız birkaç soruyu cevaplarsın.
 Code sekmesinde yeni bir oturum aç (klasör seçmen gerekmez) ve şunu yapıştır:
 
 ```
-github.com/<SAHİP>/claude-ortak-iskelet adresindeki özel repoyu ~/code/claude-ortak-iskelet klasörüne klonla
+github.com/adrianangora/claude-ortak-iskelet adresindeki özel repoyu ~/code/claude-ortak-iskelet klasörüne klonla
 (gh oturumum yoksa bana gh auth login komutunu söyle), sonra o klasördeki kurulum/KURULUM-CLAUDE.md
 yönergesini baştan sona uygulayarak Claude-Ortak iskeletini bu Mac'e kur.
 ```

@@ -11,7 +11,7 @@
 ## Adım 1 — Repoyu yerel bir klasöre al
 Repo zaten açık bir klasördeyse (çalışma dizini bu repo) bu adımı atla. Değilse:
 1. `gh auth status` ile GitHub oturumunu denetle. Oturum yoksa kullanıcıya `gh auth login` komutunu **kendisinin** Terminal'de çalıştırmasını söyle (repo özeldir; daveti kabul etmiş olması gerekir).
-2. `gh repo clone <SAHİP>/claude-ortak-iskelet ~/code/claude-ortak-iskelet` (sahip adı kullanıcının verdiği bağlantıdadır). Klasör varsa `git -C … pull`.
+2. `gh repo clone adrianangora/claude-ortak-iskelet ~/code/claude-ortak-iskelet` (sahip adı kullanıcının verdiği bağlantıdadır). Klasör varsa `git -C … pull`.
 3. Oturumu bu klasöre taşı (`change_directory`) ya da mutlak yollarla devam et.
 
 ## Adım 2 — Durumu incele
