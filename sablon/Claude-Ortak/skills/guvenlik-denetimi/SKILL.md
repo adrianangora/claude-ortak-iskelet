@@ -48,10 +48,18 @@ Kullanıcıya sor: projeyi hangi araçla yaptı (Claude Code, Cursor, Lovable, B
 
 Her maddeye **Tamam / Sorun var / Uygulanamaz** ver ve gerekçeyi sade Türkçeyle yaz. Uygulanması gereken bir maddeyi erişim eksikliği yüzünden doğrulayamadıysan **Sorun var** de ve hangi kontrolün eksik kaldığını açıkça yaz. "Uygulanamaz" yalnız özellik projede gerçekten yoksa (ör. ödeme yok, dosya yükleme yok) verilir.
 
+#### Ek kontroller: LLM / yapay zekâ özelliği olan uygulamalar (Y1–Y3)
+27 maddeye **ek**tir; numaralama ve 27'lik özet değişmez. Uygulamada bir dil modeli çağrısı (Claude, OpenAI, Gemini, yerel model…), sohbet botu, ajan ya da LLM'e araç/MCP bağlantısı varsa bu üçünü de denetle; yoksa raporda tek satırla "Ek kontroller: uygulanamaz (LLM özelliği yok)" yaz. (Kaynak: CS329Z L17 — dolaylı prompt injection, tek savunma katmanının uyarlanabilir saldırıda kırılması; Plan-Then-Execute / Dual LLM kalıpları.)
+- **Y1. Dolaylı prompt injection:** Modele giden dış içerik (kullanıcının yüklediği belge, web sayfası, e-posta, veritabanındaki başka kullanıcının metni, araç çıktısı) talimat değil veri olarak işaretleniyor mu (sistem talimatıyla ayrılmış, sınırlandırılmış); bu içerik modeli yetkili bir işleme (silme, gönderme, ödeme, başka kullanıcının verisine erişim) yönlendirebilir mi? Tek katmana (yalnız "talimatları yok say" cümlesine) güvenmek **Sorun var**dır.
+- **Y2. Araç ve yetki kapsamı:** Modelin çağırabildiği araçlar/MCP'ler, API anahtarları ve veritabanı yetkileri en dar mı; geri alınamaz ya da dışarıya etki eden işlemler (e-posta gönderme, ödeme, silme, yayınlama) sunucu tarafında kullanıcı onayı veya plan-sonra-uygula adımı olmadan çalışabiliyor mu; modelin yetkisi oturumdaki kullanıcının yetkisini aşıyor mu?
+- **Y3. Model çıktısının işlenmesi:** Model çıktısı HTML'e (XSS), SQL'e, kabuk komutuna, dosya yoluna ya da başka bir modele/araca doğrulanmadan gidiyor mu; sistem talimatı, anahtar ya da başka kullanıcıların verisi çıktıyla sızabiliyor mu; istek ve maliyet sınırı (kullanıcı başına token/istek) var mı?
+
+Raporda "27 maddenin durumu" tablosundan sonra, "Bulgular listesi"nden önce `## Ek kontroller (LLM)` başlığıyla aynı sütunlarda 3 satırlık tablo ver; Sorun var olanları Bulgular listesine `Y1`/`Y2`/`Y3` numarasıyla ekle. Yüksek riskli açık Y bulgusu varsa da karar "yayına hazır" olamaz.
+
 ### 3. İlk rapor (şablon)
 Raporu proje klasörüne `GUVENLIK-RAPORU.md` olarak yazmayı teklif et (gizli değer içermez); ilk turda dosya yazımı da değişiklik sayılır, bu yüzden ilk raporu sohbette ver.
 
-Şablon kullanıcının verdiği şablondur; bölüm adlarını ve sırasını değiştirme. Raporun en başında **Özet** olmalı: kaç madde tamam, kaçında sorun var, kaçı uygulamaya uymuyor (üçünün toplamı 27). Her bulguda etkilenen madde no, ne yapılması gerektiği ve düzeltmenin yeniden test edilip edilmediği yazılır. Başlığın altına tek satırda proje bilgisi eklenebilir (yapım aracı, barındırma, veritabanı, doğrulanamayan ayarlar).
+Şablon kullanıcının verdiği şablondur; bölüm adlarını ve sırasını değiştirme (tek istisna: LLM özelliği varsa yukarıdaki "Ek kontroller (LLM)" tablosu araya girer). Raporun en başında **Özet** olmalı: kaç madde tamam, kaçında sorun var, kaçı uygulamaya uymuyor (üçünün toplamı 27). Her bulguda etkilenen madde no, ne yapılması gerektiği ve düzeltmenin yeniden test edilip edilmediği yazılır. Başlığın altına tek satırda proje bilgisi eklenebilir (yapım aracı, barındırma, veritabanı, doğrulanamayan ayarlar).
 
 ```
 # Güvenlik denetimi — <proje adı> — <tarih> — <ilk rapor / güncel rapor>

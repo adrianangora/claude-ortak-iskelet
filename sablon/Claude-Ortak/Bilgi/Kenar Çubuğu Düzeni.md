@@ -27,7 +27,15 @@ Başlığın başı ya da oturum kimliği, yanında kısa neden. Açık iş biti
 ## Gruplar
 Her oturum bir gruba konur; **gruplanmamış oturum bırakılmaz**. Eşleme sırası: oturum klasörü (`cwd`) → başlıktaki sözcük → konu. Uymayan oturum gruplanmaz, rapora yazılır. Grup yoksa aynı adla açılır.
 
-**Yeni oturumlar:** Oturum, ilk isteği anlaşılınca kendini bu tabloya göre gruba taşır (genel `CLAUDE.md` → "Oturum kendini gruplar"); başlattığı alt oturumları da kendi grubuna alır. `/kenar-temizligi` yalnız bu adımı kaçıranları toplar.
+**Yeni oturumlar:** Oturum, ilk isteği anlaşılınca kendini bu tabloya göre gruba taşır (genel `CLAUDE.md` → "Kenar çubuğu"); başlattığı alt oturumları da kendi grubuna alır. `/kenar-temizligi` yalnız bu adımı kaçıranları toplar.
+
+**Kendini gruplama ayrıntısı:**
+- İşe başlarken, ilk iş mesajıyla aynı mesajda `ccd_session_mgmt.get_session("self")` ile grubuna bak. Grubu yoksa bu tabloya göre (önce `cwd`, sonra başlık, sonra konu) `ccd_sidebar.move_sessions(["self"], <grup>)` ile kendini taşı. Kullanıcıya bunun için ayrı mesaj yazma; yalnız kapanışta yarım cümleyle an.
+- Tabloya kesin uymuyorsa taşıma; kapanışta tek satırla hangi gruba konacağını sor. Kullanıcı oturumu kendisi bir gruba koyduysa dokunma.
+- `start_session` ile başlatılan her oturum (alt oturum, yan iş) başlatanın altında ağaç olarak durur; başlatan oturum onu hemen kendi grubuna taşır. Yeni iş bağımsız bir ana oturumsa tabloya göre kendi grubuna konur.
+- Kapsam dışı: `/kenar-temizligi` otomatik çalıştırmaları ve başka araçların kendi düzeniyle açtığı ajan oturumları.
+- Oturum başında: bu bilgisayarda haftalık `kenar-temizligi` zamanlanmış görevi (Pazartesi 09:00, otomatik kip) yoksa (`list_scheduled_tasks`) kullanıcıya hatırlat, onayla kur.
+- Pano mod'u (`Claude-Ortak/mods`) eşitleme betiğiyle kurulur/güncellenir; yeni sürüm bir sonraki oturumda görünür. İşlere dönüş: Pano → ◆ Projeler.
 Tabloyu kendi işlerine göre değiştir; aşağıdakiler başlangıç önerisidir.
 
 | Grup | Klasör (cwd içerir) | Başlıkta / konu |

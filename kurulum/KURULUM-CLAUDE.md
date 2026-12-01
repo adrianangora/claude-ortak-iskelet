@@ -48,5 +48,12 @@ Tek mesajda, varsayılanlarıyla sor (AskUserQuestion varsa onunla):
 - Sonraki bilgisayardaysa o maddeyi sil; kartın Durum satırına tarih + "<ad> bilgisayarına kuruldu" yaz.
 - Kullanıcıya kısa özet ver ve sıradaki adımı öner: **"Yeni bir oturumda `/iskelet-uyarla` de; sistemi kendi işlerine göre birlikte ayarlayalım."**
 
+## Güncelleme ("iskeleti güncelle")
+Kurulumdan sonra repo değişmişse:
+1. Repo klasöründe `git pull` (git yoksa Adım 1'deki indirme komutunu yeniden çalıştır). `DEGISIKLIKLER.md`'nin en üstündeki yeni maddeleri kullanıcıya özetle.
+2. `bash kurulum/kur.sh` yeniden çalıştırılabilir: yalnız **yeni** dosyaları kopyalar, kullanıcının var olan hiçbir dosyasına dokunmaz (ör. yeni `eval/` klasörü böyle gelir).
+3. Değişen şablonlar için (`sablon/Claude-Ortak/` ile kullanıcının `Claude-Ortak/` klasöründe ikisinde de bulunan dosyalar): her dosya için kısa bir fark göster (`diff -u`). Kullanıcı kendi değişikliğini yapmış olabilir, bu yüzden **dosyayı üzerine yazma**. Yeni bölümleri ya da maddeleri kullanıcının dosyasına ekle; her dosya için ayrı onay al. `CLAUDE.md`'deki `{{…}}` yer tutucularını kullanıcının mevcut değerleriyle doldur.
+4. Değiştirmeden önce kullanıcının dosyasını `Claude-Ortak/.yedek/<tarih>/` altına kopyala. Sonunda `Claude Code düzeni` kartına tarihli "iskelet güncellendi: <dosyalar>" satırı yaz.
+
 ## Kaldırma (kullanıcı isterse)
 `bash "<kök>/Claude-Ortak/claude-ortak.sh" --kaldir` → hook ve launchd görevi kalkar. Symlink'leri yerel kopyaya çevirmek için her `~/.claude/...` symlink'ini `cp -RL` ile kopyalayıp yerine koy (kullanıcı onayıyla). Pano: `claude plugin uninstall pano@ortak-mods --scope user`.

@@ -22,8 +22,12 @@ Tek kaynak: `Claude-Ortak/Bilgi/Kenar Çubuğu Düzeni.md` (yeri: `~/.claude/CLA
    - Üst oturum (başka oturumların `startedBy`'ı) arşivlenirse bitmiş alt oturumları da kapanır: altında "Açık kalsın"daki ya da ölçüte uymayan bir oturum varsa üstü arşivleme.
 5. **Önce iz:** `Bilgi/projeler/Claude Code düzeni.md` kartındaki "## Arşivdeki oturumlar" bölümüne bugünün tarihiyle `başlık → [[Kart]]` satırlarını ekle (kartı yoksa `→ tek seferlik`).
 6. **Arşivle:** `ccd_session_mgmt.archive_session` (kısa `reason`). Çağrı "hook changed this call's input" ile dönerse aynı çağrıyı hatada verilen `session` alanıyla bire bir tekrarla; ikinci kez reddedilirse bırak ve raporla. Sabitli, açık ya da çalışan oturum reddedilirse raporla, zorlama.
-7. **Kayıt:** "Claude Code düzeni" kartının **Kararlar**'ına değil, **Durum** satırına tarih + "kenar temizliği: X taşındı, Y arşivlendi, Z karar bekliyor" yaz. Karar bekleyenleri kartın **Açık konular**'ına tek madde olarak (önceki temizlik maddesinin yerine) yaz.
-8. **Rapor:** üç kısa liste — taşınan, arşivlenen, karar bekleyen (neden). Otomatik kipte bu raporun ilk satırı tek cümlelik özet olsun.
+7. **Kayıt:** "Claude Code düzeni" kartının **Kararlar**'ına değil, **Durum** satırına tarih + "kenar temizliği: X taşındı, Y arşivlendi, Z karar bekliyor" yaz (eski Durum, kartın `## Günlük` bölümünün en üstüne iner). Karar bekleyenleri kartın **Açık konular**'ına tek madde olarak (önceki temizlik maddesinin yerine) yaz.
+8. **Ayın ilk çalıştırması: kart ve hafıza bakımı** ("uyku zamanı" birleştirmesi; kaynak: Stanford CS329Z L07 bellek bakımı, Mem0'nun EKLE/GÜNCELLE/SİL/DOKUNMA ayrımı). Bu ay "Claude Code düzeni" kartında "bakım:" satırı yoksa:
+   - **Kartlar (bilgi kaybı yok, otomatikte de yapılır):** Durum satırında "Önceki: …" zinciri biriken kartlarda yalnız son durumu bırak; eskileri tarihleriyle kartın sonundaki `## Günlük` bölümüne (yoksa aç, en yeni üstte) taşı. Metni değiştirme, yalnız yerini değiştir.
+   - **Hafıza (yalnız rapor):** `Bilgi/hafiza/*/` altında, aynı projede birbirini tekrarlayan, birbiriyle çelişen, dosya/fonksiyon/yol adı artık var olmayan ya da 90+ gündür güncellenmemiş ve kartta karşılığı olan notları bul. Her biri için öneri: GÜNCELLE / BİRLEŞTİR / SİL / DOKUNMA. Otomatik kipte hiçbir hafıza dosyasını değiştirme; öneriler kartın Açık konular'ına tek madde ("hafıza bakımı: N öneri, ayrıntı <rapor yolu>") olarak yazılır ve rapor `Bilgi/hafiza-bakimi/<YYYY-MM>.md`'ye konur. Elle kipte listeyi göster, onaylananları uygula, `MEMORY.md` dizinlerini güncelle.
+   - Kartın Durum satırına "bakım: K kart sadeleşti, N hafıza önerisi" ekle.
+9. **Rapor:** üç kısa liste — taşınan, arşivlenen, karar bekleyen (neden); ayın ilk çalıştırmasıysa bakım özeti. Otomatik kipte bu raporun ilk satırı tek cümlelik özet olsun.
 
 ## Yapma
 - Silme (`delete_session`) yok; yalnız arşiv.

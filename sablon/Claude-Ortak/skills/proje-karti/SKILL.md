@@ -14,7 +14,7 @@ Kasa: `Claude-Ortak/Bilgi/` (yeri: `readlink ~/.claude/CLAUDE.md` → aynı klas
 4. Bağlantılı kartlar varsa (aynı kişi, kaynak, yöntem, kod, son tarih) iki tarafa da `[[…]]` ekle.
 
 ## Güncelleme
-- **Durum:** tek satır, tarihli; eski durum gerekiyorsa "Önceki: …" diye kısaltılarak arkasına.
+- **Durum:** tek satır, tarihli, **yalnız son durum**. Eski Durum silinmez, kartın sonundaki `## Günlük` bölümünün en üstüne tarihiyle taşınır (bölüm yoksa aç). "Önceki: …" zinciri kurma; kart her oturumda okunduğu için kısa kalmalı (bağlam şişmesi, CS329Z L02/L07).
 - **Kararlar:** en üste `- GG.AA.YYYY: karar — gerekçe; reddedilen alternatif`.
 - **Açık konular:** kapanınca sil; bir bilgisayara özel iş varsa başına bilgisayar adını yaz (`**Ev:** …`).
 - Kısa tut; ayrıntı proje klasöründe kalır. Emin olmadığını "kontrol edilecek" diye işaretle; uydurma.

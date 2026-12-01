@@ -20,10 +20,11 @@ Pano'nun oturum eşlemesi: başlıkta **Oturum anahtarı** > **Yol** klasörü >
 # <Proje adı>
 - **Yol:** `<proje klasörü>`   (`~/…` ya da `Bulut/…` = Claude-Ortak'ın bulunduğu bulut kökü)
 - **Oturum anahtarı:** <başlıkta geçen sözcük, isteğe bağlı>  · **Oturum grubu:** <kenar çubuğu grubu, isteğe bağlı>
-- **Durum:** <GG.AA.YYYY> — <tek satır>
+- **Durum:** <GG.AA.YYYY> — <tek satır; yalnız son durum>
 - **İlgili işler:** [[<başka bir kart>]], ...
 
 ## Ne
 ## Kararlar  (tarihli, en yeni üstte)
 ## Açık konular
+## Günlük  (eski Durum satırları, en yeni üstte)
 ```

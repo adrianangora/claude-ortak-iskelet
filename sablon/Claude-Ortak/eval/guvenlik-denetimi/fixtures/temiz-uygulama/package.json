@@ -1,0 +1,16 @@
+{
+  "name": "not-defteri-temiz",
+  "version": "0.1.0",
+  "type": "commonjs",
+  "scripts": { "start": "node server.js", "build": "vite build" },
+  "dependencies": {
+    "argon2": "^0.41.1",
+    "better-sqlite3": "^11.0.0",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": { "vite": "^5.4.11" }
+}
